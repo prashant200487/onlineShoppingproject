@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Organic Store</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="header-left">
+      <img src="images.png" alt="Organic India Logo" />
+    </div>
+    <div class="header-text">
+      <h1>Organic Product Marketplace</h1>
+      <p>All your natural and herbal needs in one place!</p>
+    </div>
+  </header>
+
+ <!-- Navigation -->
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html" id="about-link">About Us</a>
+  <a href="pdoducts.html" id="pdoducts-link">Products</a>
+  <a href="card.html" id="cart-link">🛒 Cart (<span id="cart-count">0</span>)</a>
+</nav>
+
+  
+
+  <!-- Product Section -->
+  <section class="products" id="products-section">
+    <div class="product" data-name="Herbal Pain Relief" data-price="250">
+      <img src="imunity..png" alt="Herbal Medicine" />
+      <h3>Herbal Pain Relief</h3>
+      <p>Made from turmeric, neem, and natural oils</p>
+      <p><strong>₹150</strong></p>
+      <button class="btn add-to-cart">Add to Cart</button>
+    </div>
+    <div class="product" data-name="Cold Pressed Coconut Oil" data-price="180">
+      <img src="oil.png.png" alt="Organic Oil" />
+      <h3>Cold Pressed Coconut Oil</h3>
+      <p>Pure and natural, perfect for hair & skin</p>
+      <p><strong>₹180</strong></p>
+      <button class="btn add-to-cart">Add to Cart</button>
+    </div>
+    <div class="product" data-name="Aloe Vera Gel" data-price="120">
+      <img src="soap.png" alt="Aloe Vera Gel" />
+      <h3>Aloe Gel Soap</h3>
+      <p>Soothing gel for skin and burns</p>
+      <p><strong>₹120</strong></p>
+      <button class="btn add-to-cart">Add to Cart</button>
+    </div>
+    <div class="product" data-name="Pure Cow Ghee" data-price="350">
+      <img src="ghee.png" alt="Pure Ghee" />
+      <h3>Pure Cow Ghee</h3>
+      <p>Rich in flavor and nutrition</p>
+      <p><strong>₹250</strong></p>
+      <button class="btn add-to-cart">Add to Cart</button>
+    </div>
+    <div class="product" data-name="Organic Brown Rice" data-price="90">
+      <img src="rice.png" alt="Organic Rice" />
+      <h3>Organic Brown Rice</h3>
+      <p>Wholesome and chemical-free grains</p>
+      <p><strong>₹160</strong></p>
+      <button class="btn add-to-cart">Add to Cart</button>
+    </div>
+    <div class="product" data-name="Organic Brown Rice" data-price="90">
+      <img src="woolen.png" alt="Organic Rice" />
+      <h3>Wooden Gift Box 100 Teabags</h3>
+      <p> Wooden Gift Box for Corporate </p>
+      <p><strong>₹80</strong></p>
+      <button class="btn add-to-cart">Add to Cart</button>
+    </div>
+    <div class="product" data-name="Organic Brown Rice" data-price="90">
+      <img src="medicine.png" alt="Organic Rice" />
+      <h3>Prostate Care Capsules</h3>
+      <p>Protects and Restores Prostrate I Helps Restore Energy</p>
+      <p><strong>₹100</strong></p>
+      <button class="btn add-to-cart">Add to Cart</button>
+    </div>
+    <div class="product" data-name="Organic Brown Rice" data-price="90">
+      <img src="chana.png" alt="Organic Rice" />
+      <h3>Organic Brown Chana</h3>
+      <p>Wholesome and chemical-free grains</p>
+      <p><strong>₹130</strong></p>
+      <button class="btn add-to-cart">Add to Cart</button>
+    </div>
+    <div class="product" data-name="Herbal Hair Tonic" data-price="220">
+      <img src="hair.png" alt="Hair Tonic" />
+      <h3>Herbal Hair Tonic</h3>
+      <p>Strengthens roots and reduces hair fall</p>
+      <p><strong>₹180</strong></p>
+      <button class="btn add-to-cart">Add to Cart</button>
+    </div>
+    <div class="product" data-name="Bamboo Tumbler" data-price="220">
+      <img src="bamboo.png" alt="Bamboo Tumbler" />
+      <h3>Bamboo Tumbler</h3>
+      <p>Eco-friendly reusable bamboo cup</p>
+      <p><strong>₹70</strong></p>
+      <button class="btn add-to-cart">Add to Cart</button>
+    </div>
+  </section>
+
+ 
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Organic Store. All rights reserved.</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const cartCount = document.getElementById("cart-count");
+
+      cartCount.innerText = cart.length;
+
+      document.querySelectorAll(".add-to-cart").forEach(button => {
+        button.addEventListener("click", function () {
+          const product = this.closest(".product");
+          const name = product.dataset.name;
+          const price = parseInt(product.dataset.price);
+
+          cart.push({ name, price });
+          localStorage.setItem("cart", JSON.stringify(cart));
+          cartCount.innerText = cart.length;
+
+          alert(`${name} added to cart!`);
+        });
+      });
+    });
+  </script>
+  <script src="script.js"></script>
+
+</body>
+</html>

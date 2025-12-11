@@ -1,0 +1,80 @@
+/* Background & Base */
+body {
+    background: url('grup\ phto.jpg') no-repeat center center fixed;
+    background-size: cover;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    color: #ffffff;
+  }
+  
+  /* Header */
+  header {
+    display: flex;
+    align-items: center;
+    padding: 20px;
+    background-color: rgba(0, 100, 0, 0.8);
+  }
+  
+  .header-left img {
+    width: 80px;
+    margin-right: 20px;
+  }
+  
+  .header-text h1 {
+    margin: 0;
+    font-size: 28px;
+  }
+  
+  /* Navigation Bar */
+  nav {
+    background-color: rgba(0, 80, 0, 0.9);
+    padding: 10px 20px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+  
+  nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+  }
+  
+  nav a:hover {
+    text-decoration: underline;
+  }
+  
+  /* About Section */
+  .about-us {
+    padding: 40px 20px;
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(4px);
+  }
+  
+  .container {
+    max-width: 900px;
+    margin: auto;
+    background-color: rgba(0, 0, 0, 0.4);
+    padding: 30px;
+    border-radius: 12px;
+  }
+  
+  h2 {
+    color: #ffebcd;
+    margin-top: 20px;
+  }
+  
+  p, li {
+    line-height: 1.6;
+    color: #f0f0f0;
+  }
+  
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 15px;
+    background-color: rgba(0, 50, 0, 0.8);
+    color: white;
+  }
+  

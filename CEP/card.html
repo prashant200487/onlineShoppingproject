@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cart - Organic Store</title>
+  <link rel="stylesheet" href="card-style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="cart-header">
+    <img src="images.png" alt="Organic India Logo" class="cart-logo">
+    <div class="price-summary">
+      <p class="original-price" id="original-price">₹0</p>
+      <p class="discounted-price" id="discounted-price">₹0</p>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="products.html">Products</a>
+    <a href="cart.html">🛒 Cart (<span id="cart-count">0</span>)</a>
+  </nav>
+
+  <div class="green-banner">
+    <p>One Stop for Organic Solutions</p>
+  </div>
+
+  <!-- Cart Summary -->
+  <div class="card">
+    <h3>🛒 Order summary <span class="items" id="item-count">0 items</span></h3>
+    <div id="cart-items"></div>
+  </div>
+
+  <!-- Coupons -->
+  <div class="card">
+    <h3>🎟️ Coupons <span class="available">1+ available →</span></h3>
+  </div>
+
+  <!-- Phone Input -->
+  <div class="card">
+    <h3>📞 Phone Number</h3>
+    <input type="tel" id="phone" placeholder="Enter phone number" pattern="[0-9]{10}" maxlength="10" required />
+  </div>
+
+  <button class="add-address">Add address</button>
+
+  <!-- Subscription Checkbox -->
+  <div class="checkbox">
+    <input type="checkbox" id="subscribe" checked>
+    <label for="subscribe">Keep me posted about sales and offers</label>
+  </div>
+
+  <!-- Footer Features -->
+  <div class="features">
+    <div>⭐ Certified Organic</div>
+    <div>😊 Satisfied Customers</div>
+    <div>🔒 Safe & Secure</div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="checkout-footer">
+    <p>By proceeding, I accept the <a href="#">T&C</a> and <a href="#">Privacy Policy</a></p>
+    <p>🔐 Secured by <strong>shopflo</strong></p>
+  </footer>
+
+  <!-- JS Script -->
+  <script>
+    function updateCartDisplay() {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      const cartItemsContainer = document.getElementById("cart-items");
+      const cartCount = document.getElementById("cart-count");
+      const itemCount = document.getElementById("item-count");
+      const originalPrice = document.getElementById("original-price");
+      const discountedPrice = document.getElementById("discounted-price");
+
+      cartItemsContainer.innerHTML = "";
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        total += item.price;
+        const itemDiv = document.createElement("div");
+        itemDiv.classList.add("cart-item");
+        itemDiv.innerHTML = `
+          <p><strong>${item.name}</strong> - ₹${item.price.toLocaleString("en-IN")}</p>
+          <button onclick="removeItem(${index})">Remove</button>
+        `;
+        cartItemsContainer.appendChild(itemDiv);
+      });
+
+      if (cart.length > 0) {
+        const totalDiv = document.createElement("div");
+        totalDiv.classList.add("cart-total");
+        totalDiv.innerHTML = `<hr><p><strong>Total: ₹${total.toLocaleString("en-IN")}</strong></p>`;
+        cartItemsContainer.appendChild(totalDiv);
+      }
+
+      cartCount.innerText = cart.length;
+      itemCount.innerText = `${cart.length} item${cart.length !== 1 ? 's' : ''}`;
+      originalPrice.innerText = `MRP: ₹${total.toLocaleString("en-IN")}`;
+      discountedPrice.innerText = `Total: ₹${total.toLocaleString("en-IN")}`;
+    }
+
+    function removeItem(index) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartDisplay();
+    }
+
+    document.addEventListener("DOMContentLoaded", updateCartDisplay);
+  </script>
+</body>
+</html>
